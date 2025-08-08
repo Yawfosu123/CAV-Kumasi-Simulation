@@ -97,11 +97,12 @@ sumo-gui -c 01_config/baseline.sumocfg
 This project is released under the MIT License — free for academic and commercial use with attribution.
 
 ---
-
 ## 📬 Contact
+
 **Yaw Fosu Acheampong**  
-🌐 LinkedIn: [linkedin.com/in/YOUR-PROFILE](https://linkedin.com/in/YOUR-PROFILE)  
-📧 Email: your.email@example.com  
+🌐 [LinkedIn Profile](https://www.linkedin.com/in/yaw-fosu-acheampong-9006041a1/)  
+📧 acheampongyawfosu80@gmail.com  
+
 
 ---
 
