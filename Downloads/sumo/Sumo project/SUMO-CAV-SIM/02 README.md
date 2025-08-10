@@ -1,167 +1,139 @@
-# 🚦 Connected Vehicles in Kumasi — Milestone 1 (Phase 0 + Phase 1)
+🚦 Connected Vehicles in Kumasi — Milestone 1 (Phase 0 + Phase 1)
+Project: Simulating Connected & Autonomous Vehicles (CAVs) in African Urban Traffic using SUMO & Python
+Location: Kumasi, Ghana (Tech Junction → Oforikrom stretch)
+Hashtag: #SmartMobilityBuild
 
-**Project:** Simulating Connected Vehicles in Urban Networks with Cooperative Lane Changing and Signal Priority using SUMO and Python  
-**Setting:** Kumasi, Ghana (Tech Junction → Oforikrom stretch)  
-**Hashtag:** #SmartMobilityBuild
+📌 Project Overview
+This open-source project explores how Connected and Autonomous Vehicles can improve traffic flow in African cities.
+We’re starting with one of Kumasi’s busiest corridors to test:
 
----
+Cooperative lane changing in mixed CAV + human-driven traffic
 
-## 📌 Project Overview
-This project explores how **Connected and Autonomous Vehicles (CAVs)** can improve traffic flow in African cities, starting with one of Kumasi’s busiest corridors. Using **SUMO** (Simulation of Urban MObility) and **Python (TraCI)**, we are building an **open-source simulation** to test:
+Signal priority for connected/emergency vehicles
 
-- Cooperative lane changing in **mixed CAV + human-driven traffic**
-- Signal priority for **connected/emergency vehicles**
+The mission: learn in public — sharing progress, lessons, and code openly so others can build on it.
 
-Our approach is to **learn in public** — sharing progress, lessons, and code openly so others can build on it.
+🎯 Milestone 1 Summary
+Milestone 1 = Phase 0 + Phase 1
+Covers:
 
----
+The mindset and preparation before starting SUMO work
 
-## 🎯 Milestone 1 Summary
-**Milestone 1 = Phase 0 + Phase 1**  
-This milestone covers both the **mindset preparation** before touching SUMO and the **baseline simulation** setup for the Kumasi corridor.
+Building the baseline simulation for Kumasi corridor
 
----
 
-## 🧠 Phase 0 — Mindset & Prep
-Before touching a single `.xml` file, we set three ground rules:
+🧠 Phase 0 — Mindset & Prep
+Before touching .xml files, we set 3 rules:
 
-1. **Identity shift:** Not “someone trying to learn SUMO” — but “someone building Africa’s next mobility systems” 🚀.
-2. **Done > Perfect:** Aim for functional first; perfection can come later.
-3. **Anti-burnout:** Show up consistently — even 15 minutes counts.
+Identity shift: Think like an African mobility systems builder 🚀
 
-> **Why this mattered:** Without this mindset, technical challenges would have been overwhelming. Every error was reframed as a checkpoint, not a failure.
+Done > Perfect: Focus on a functional baseline before polishing
 
----
+Anti-burnout: Consistency beats intensity
 
-## 🛠 Phase 1 — Baseline Simulation
+💡 Why it mattered: It made technical challenges feel like milestones, not blockers.
 
-**Goal:** Build a minimum viable SUMO simulation for the Kumasi corridor with working outputs (travel time & waiting time).
 
-### Step 1 — Prepare Inputs
-- **Network file:** `kumasi_tech_oforikrom.net.xml` — the road layout.
-- **Routes file:** `routes_baseline.rou.xml` — 500 vehicles with departure times and paths.
 
-✅ Verified:
-- All `<vehicle>` entries have valid depart times.
-- Vehicle IDs are unique.
-- Routes are valid for the network.
+🛠 Phase 1 — Baseline Simulation
+Goal:
+A minimum viable SUMO simulation with working outputs (travel time & waiting time).
 
-💡 *Lesson:* No vehicles = no outputs. SUMO won’t magically generate traffic.
+Steps Completed:
+1️⃣ Prepare Inputs: Import from OpenStreetMap 
 
----
+Network: kumasi_tech_oforikrom.net.xml
 
-### Step 2 — Create Simulation Config
-`baseline.sumocfg` specifies:
-```xml
-<input>
-    <net-file value="kumasi_tech_oforikrom.net.xml"/>
-    <route-files value="routes_baseline.rou.xml"/>
-</input>
-<output>
-    <tripinfo-output value="outputs/tripinfo_baseline.xml"/>
-    <emissions-output value="outputs/emissions_baseline.xml"/>
-</output>
-<time>
-    <begin value="0"/>
-    <end value="1000"/>
-    <step-length value="1.0"/>
-</time>
-First Error:
-No option with the name 'emissions-output' exists
-✅ Fixed by using <emissions-output> instead of CLI syntax.
+Routes: routes_baseline.rou.xml (500 vehicles with unique IDs and valid routes)
+💡 Lesson: No vehicles = no outputs.
 
-💡 Lesson: Config file XML syntax ≠ CLI flags.
+2️⃣ Create Config File (baseline.sumocfg)
 
-Step 3 — Run Simulation
-GUI:
+Linked network and route files
 
-bash
-Copy
-Edit
-sumo-gui -c baseline.sumocfg
-Headless:
+Added outputs: trip info + emissions XML
 
-bash
-Copy
-Edit
-sumo -c baseline.sumocfg
-First Challenge: Empty outputs.
-Fix: Extended <end> time and deleted old output files before re-running.
+Fixed <emissions-output> syntax (different from CLI flag)
+💡 Lesson: SUMO config XML ≠ CLI flags.
 
-💡 Lesson: SUMO only writes trip info for completed trips.
+3️⃣ Run Simulation
 
-Step 4 — Verify Outputs
-tripinfo_baseline.xml → <tripinfo> entries found.
+GUI: sumo-gui -c baseline.sumocfg
 
-emissions_baseline.xml → <vehicle> entries found (CO₂/fuel data missing — to be added in later phases).
+Headless: sumo -c baseline.sumocfg
 
-💡 Lesson: Always check XML before converting to CSV.
+Fixed empty outputs by increasing simulation time & clearing old files
 
-Step 5 — Convert to CSV & Analyze
-We created convert_baseline_outputs.py to:
+4️⃣ Verify Outputs
 
-Convert XML → CSV
+tripinfo_baseline.xml ✅ complete trips recorded
 
-Print key metrics
+emissions_baseline.xml ✅ vehicles found (but missing CO₂/fuel data — will add in Phase 2)
+💡 Lesson: Always check XML before conversion.
 
+5️⃣ Convert to CSV & Analyze
+Script: convert_baseline_outputs.py
 Baseline Stats:
 
-pgsql
-Copy
-Edit
 Vehicles simulated: 500
-Average travel time (s): 216.76
-Average waiting time (s): 76.35
-⚠ No CO₂ or fuel data (to be added in later phases)
-💡 Lesson: Emissions require assigning vehicle classes and using an emissions model.
+Average travel time: 216.76 s
+Average waiting time: 76.35 s
+⚠ No CO₂ or fuel data (to be added in Phase 2)
+💡 Lesson: Emissions require vehicle classes + emission model.
 
-📊 What We Have Now (End of Milestone 1)
-✅ Functional baseline simulation for Kumasi corridor
 
-✅ Working .sumocfg, .net.xml, .rou.xml, and Python conversion script
+ Repository Structure
+CAV-Kumasi-Simulation/
+├── 01_config/
+│   ├── baseline.sumocfg
+│   ├── kumasi_tech_oforikrom.net.xml
+│   ├── routes_baseline.rou.xml
+│   ├── convert_baseline_outputs.py
+│   └── outputs/
+│       ├── tripinfo_baseline.xml
+│       ├── emissions_baseline.xml
+│       ├── tripinfo_baseline.csv
+│       └── emissions_baseline.csv
+├── 02 README.md
+└── 03_screenshots/
+    ├── kumasi_sim_screenshot.png
 
-✅ CSV outputs with baseline travel and waiting times
 
-✅ GitHub-ready structure for public collaboration
+Next Steps (Phase 2)
+Add emission models + vehicle classes for CO₂/fuel tracking
 
-📂 Repo Structure
-pgsql
-Copy
-Edit
-Connected-Vehicles-Kumasi/
-├── README.md
-├── kumasi_tech_oforikrom.net.xml
-├── routes_baseline.rou.xml
-├── baseline.sumocfg
-├── outputs/
-│   ├── tripinfo_baseline.xml
-│   ├── emissions_baseline.xml
-│   ├── tripinfo_baseline.csv
-│   ├── emissions_baseline.csv
-├── convert_baseline_outputs.py
-├── screenshots/
-│   ├── baseline_sumo_view.png
-│   ├── travel_wait_chart.png
-└── .gitignore
-🔮 Next Steps (Phase 2)
-Implement cooperative lane-changing logic
+Implement cooperative lane-changing
 
-Test signal priority for emergency/connected vehicles
+Test signal priority for connected vehicles
 
-Integrate emissions modeling
+How to Run Locally
+1. Clone the repo:
 
-📢 How to Contribute
-Clone the repo
+git clone https://github.com/Yawfosu123/CAV-Kumasi-Simulation.git
 
-Install SUMO + Python dependencies
+2. Install SUMO
 
-Run:
+3. Install Python dependencies:
+pip install pandas
 
-bash
-Copy
-Edit
-sumo-gui -c baseline.sumocfg
-Suggest improvements via Issues or Pull Requests
+4. Run simulation:
+sumo-gui -c 01_config/baseline.sumocfg
 
-Follow the journey:
-🔗 LinkedIn Updates | 📂 GitHub Repo | 🏷 #SmartMobilityBuild #CAV #SUMO #AfricanInnovation
+5. Convert outputs to CSV:
+python 01_config/convert_baseline_outputs.py
+
+📢 Follow the Build
+GitHub: CAV-Kumasi-Simulation
+
+LinkedIn Updates: #SmartMobilityBuild
+
+
+
+
+
+
+
+
+
+
+
