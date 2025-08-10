@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- Input files -->
+    <input>
+        <net-file value="kumasi_tech_oforikrom.net.xml"/>
+        <route-files value="routes_baseline.rou.xml"/>
+    </input>
+
+    <!-- Output files -->
+	<output>
+		<tripinfo-output value="outputs/tripinfo_baseline.xml"/>
+		<emission-output value="outputs/emissions_baseline.xml"/>
+	</output>
+
+
+    <!-- Simulation time settings -->
+    <time>
+        <begin value="0"/>
+        <end value="1000"/>
+        <step-length value="1.0"/>
+    </time>
+	
+	<processing>
+		<time-to-teleport value="-1"/> <!-- Disable teleport so vehicles must finish -->
+	</processing>
+
+    <!-- Logging -->
+    <report>
+        <verbose value="true"/>
+        <no-step-log value="false"/>
+    </report>
+
+</configuration>
